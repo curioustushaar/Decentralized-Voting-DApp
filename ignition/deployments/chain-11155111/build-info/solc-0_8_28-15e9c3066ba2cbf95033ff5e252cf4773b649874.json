@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-15e9c3066ba2cbf95033ff5e252cf4773b649874",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/Voting.sol": "project/contracts/Voting.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Voting.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract Election {\n    address public ElectionCommission;\n\n    struct Party {\n        string name;\n        uint totalVote;\n    }\n    struct Voter {\n        bool isRegistered;\n        bool hasVoted;\n        uint age;\n    }\n    Party[] public parties;\n\n    mapping(address => Voter) public voters;\n\n    modifier onlyElectionCommission() {\n        require(\n            ElectionCommission == msg.sender,\n            \"Your are not from Election Commision\"\n        );\n        _;\n    }\n    constructor() {\n        ElectionCommission = msg.sender;\n    }\n\n   // party ka name and voter store krne ke liye\n    function registerPoliticalParty(\n        string memory _name\n    ) public onlyElectionCommission {\n        for (uint i = 0; i < parties.length; i++) {\n            string memory temName = parties[i].name;\n\n            require(\n                keccak256(abi.encodePacked(temName)) !=\n                    keccak256(abi.encodePacked(_name)),\n                \"Party already registered\"\n            );\n        }\n\n        Party memory _newParty = Party({name: _name, totalVote: 0});\n        parties.push(_newParty);\n    }\n\n     // for register voter\n    function registerVoter(address _voter, uint _age) public onlyElectionCommission{\n        require(voters[_voter].isRegistered == false , \"voter is alredy registerd\");\n        require(_age >= 18, \"Voter is underage\");\n\n        voters[_voter].isRegistered = true;\n        voters[_voter].age = _age;\n    }\n\n    function voting(uint _index) public {\n        require(voters[msg.sender].isRegistered== true, \"Voter is not registered\");\n        require(voters[msg.sender].hasVoted == false, \"Voter has alredy voted\");\n\n        parties[_index].totalVote += 1;\n        voters[msg.sender].hasVoted = true;\n    }\n\n    function watchResult() public view returns(string memory){\n        uint winnerTotalVote = 0;\n        uint winnerIndex = 0;\n\n        for(uint i = 0; i < parties.length; i++){\n            if(parties[i].totalVote > winnerTotalVote){\n                winnerTotalVote = parties[i].totalVote;\n                winnerIndex = i;\n            }\n        }\n\n        Party storage winner = parties[winnerIndex];\n        return  winner.name;\n    }\n\n}"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+/* ============================================================
+   Global Styles — Voting DApp
+   Clean, modern dark-themed styling
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colour palette */
+  --bg: #0f1117;
+  --surface: #1a1d2e;
+  --surface-hover: #242840;
+  --border: #2e3348;
+  --text: #e4e6f0;
+  --text-muted: #8b8fa3;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --secondary: #a78bfa;
+  --secondary-hover: #8b5cf6;
+  --error: #ef4444;
+  --success: #22c55e;
+  --info: #3b82f6;
+  --radius: 12px;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+}
+
